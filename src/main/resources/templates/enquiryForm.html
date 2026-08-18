@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+<div class="container">
+    <ul class="nav">
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="dashboard">View Dashboard</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="enquiry">Add Enquiry</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="viewEnquiry">View Enquiry</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="logout">Logout</a>
+        </li>
+    </ul>
+    </ul>
+    <h2>Add New Enquiry</h2>
+    <p th:text="${emsg}"></p>
+    <p th:text="${smsg}"></p>
+
+    <form th:action="@{/addEnquiry}" th:object="${enquiry}" method="post">
+<table>
+    <tr>
+        <td>Student Name :</td>
+        <td><input type="text" th:field="*{StuName}"></td>
+        <input type="hidden" th:field="*{enq_id}">
+    </tr>
+    <tr>
+        <td>Student Phno :</td>
+        <td><input type="number" th:field="*{phno}"></td>
+    </tr>
+    <tr>
+        <td>Training Mode :</td>
+        <td>
+            <select th:field="*{classMode}">
+                 <option value="Online">Online</option>
+                 <option value="Classroom">Classroom</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td>Select Course :</td>
+        <td>
+            <select th:field="*{course}">
+                <option value="Java">Java</option>
+                <option value="Python">Python</option>
+                <option value="AWS">AWS</option>
+                <option value="DevOps">AWS</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td>Select status :</td>
+        <td>
+            <select th:field="*{status}">
+                <option value="Open">Open</option>
+                <option value="Enrolled">Enrolled</option>
+                <option value="Lost">Lost</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td><a href="enquiry" class="btn btn-info">Reset</a></td>
+        <td>
+            <input type="submit" value="Save" class="btn btn-primary">
+        </td>
+    </tr>
+</table>
+
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
